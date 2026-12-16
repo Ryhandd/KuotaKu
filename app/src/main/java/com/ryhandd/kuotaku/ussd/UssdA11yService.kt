@@ -33,7 +33,9 @@ class UssdA11yService : AccessibilityService() {
         private val main = Handler(Looper.getMainLooper())
         private val PROGRESS = Regex("""(?i)running|berjalan|menjalankan|sedang|loading|memproses|processing""")
         private val POSITIVE = Regex("""(?i)^(send|kirim|balas|reply|jawab|ok|oke|yes|ya)$""")
-        private val NEGATIVE = Regex("""(?i)^(cancel|batal|batalkan|tutup|close|dismiss|ok|oke)$""")
+        private val PHONE_PKG = Regex("""(?i)phone|telephony|telecom|ussd|stk|dialer|incallui""")
+        private val LAUNCHER_PKG = Regex("""(?i)launcher|systemui|home""")
+        private val NEGATIVE =Regex("""(?i)^(cancel|batal|batalkan|tutup|close|dismiss|ok|oke)$""")
 
         fun isEnabled(ctx: Context): Boolean {
             val cn = ComponentName(ctx, UssdA11yService::class.java)
@@ -72,7 +74,14 @@ class UssdA11yService : AccessibilityService() {
     private fun handle(s: Session) {
         if (s.done || session !== s) return
         val root = rootInActiveWindow ?: return
-        val message = findMessage(root) ?: return
+        val pkg = root.packageName?.toString().orEmpty()
+        if (pkg == packageName) return
+        // Hanya dialog milik telepon/USSD; jangan pernah membaca atau menekan apa pun di aplikasi lain.
+        val phoneish = PHONE_PKG.containsMatchIn(pkg)
+        val hasDialogMessage = root.findAccessibilityNodeInfosByViewId("android:id/message").isNotEmpty()
+        if (!phoneish && !hasDialogMessage) return
+        if (!phoneish && LAUNCHER_PKG.containsMatchIn(pkg)) return
+        val message = findMessage(root, phoneish) ?: return
         if (PROGRESS.containsMatchIn(message) && message.length < 60) return
         if (message == s.lastText) return
         s.lastText = message
@@ -105,10 +114,11 @@ class UssdA11yService : AccessibilityService() {
         finish(s, s.steps.isEmpty())
     }
 
-    private fun findMessage(root: AccessibilityNodeInfo): String? {
+    private fun findMessage(root: AccessibilityNodeInfo, phoneish: Boolean): String? {
         root.findAccessibilityNodeInfosByViewId("android:id/message").firstOrNull()?.text?.toString()
             ?.takeIf { it.isNotBlank() }?.let { return it }
-        // Cadangan: teks non-tombol terpanjang di jendela.
+        if (!phoneish) return null
+        // Cadangan (hanya di jendela telepon): teks non-tombol terpanjang.
         return collect(root) { n ->
             !n.text.isNullOrBlank() && !n.isClickable && !n.isEditable &&
                 n.className?.toString()?.endsWith("TextView") == true
