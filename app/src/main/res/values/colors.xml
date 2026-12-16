@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="kk_window">#FEF7FF</color>
+    <color name="kk_bg">#FFFFFF</color>
+    <color name="kk_sim1">#6750A4</color>
+    <color name="kk_sim2">#7D5260</color>
+    <color name="kk_on_sim">#FFFFFF</color>
+    <color name="kk_track">#E8DEF8</color>
+    <color name="kk_text">#1C1B1F</color>
+    <color name="kk_text2">#49454F</color>
+    <color name="kk_warn">#B3261E</color>
+    <color name="kk_line">#1F000000</color>
+    <color name="kk_btn">#6750A4</color>
+    <color name="kk_on_btn">#FFFFFF</color>
+    <color name="kk_chip">#E8DEF8</color>
+    <color name="kk_on_chip">#1D192B</color>
+    <color name="ic_bg">#E8DEF8</color>
+    <color name="ic_fg">#4F378B</color>
+</resources>

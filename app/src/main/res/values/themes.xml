@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.KuotaKu" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/kk_sim1</item>
+        <item name="android:colorPrimaryDark">@color/kk_window</item>
+        <item name="android:colorAccent">@color/kk_sim1</item>
+        <item name="android:colorControlActivated">@color/kk_sim1</item>
+        <item name="android:windowBackground">@color/kk_window</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:textColorPrimary">@color/kk_text</item>
+        <item name="android:textColorSecondary">@color/kk_text2</item>
+    </style>
+    <style name="Theme.KuotaKu.Invisible" parent="android:Theme.Translucent.NoTitleBar">
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowNoDisplay">false</item>
+    </style>
+</resources>

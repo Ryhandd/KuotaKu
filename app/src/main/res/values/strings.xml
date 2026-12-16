@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KuotaKu</string>
+    <string name="cd_refresh">Segarkan kuota</string>
+    <string name="cd_settings">Pengaturan</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_copy">Salin teks</string>
+    <string name="cd_up">Naikkan</string>
+    <string name="cd_down">Turunkan</string>
+    <string name="widget_large">Kuota lengkap (4×2)</string>
+    <string name="widget_line">Kuota ringkas (4×1)</string>
+    <string name="widget_small">Kuota kecil (2×2)</string>
+    <string name="widget_desc">Sisa kuota per SIM dan hitung mundur masa aktif</string>
+    <string name="a11y_desc">Mode menu KuotaKu: membaca dialog USSD yang dibuka KuotaKu dan membalas angka menu (misalnya Smartfren *995# lalu 1) supaya rincian kuota halaman berikutnya bisa dibaca. Layanan hanya aktif selama 45 detik setelah KuotaKu memulai cek, dan tidak membaca layar lain.</string>
+    <string name="a11y_summary">Membaca halaman lanjutan menu USSD (Smartfren *995# → 1)</string>
+</resources>
