@@ -3,6 +3,13 @@
 Semua perubahan penting di KuotaKu dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), versi mengikuti [SemVer](https://semver.org/lang/id/).
 
+## [1.0.1] - 2026-12-17
+
+Perbaikan widget. Bisa langsung di-install menimpa versi 1.0.0 (data dan widget tetap).
+
+### Diperbaiki
+- **Kartu SIM di widget muncul berlipat** (1 SIM tampil 4 kali, 2 SIM tampil 8 kali) di Android 12+. Launcher memasang ulang tampilan widget beberapa kali, dan kartu ikut ditambahkan lagi tanpa yang lama dibersihkan. Sekarang isi widget dikosongkan dulu sebelum diisi, termasuk baris kuota di widget 4×2.
+
 ## [1.0.0] - 2026-12-17
 
 Rilis pertama.

@@ -89,6 +89,8 @@ object Widgets {
             perW < 200 -> Size.SMALL
             else -> Size.LARGE
         }
+        // Launcher bisa memasang ulang (reapply) RemoteViews yang sama; tanpa ini kartu menumpuk.
+        root.removeAllViews(R.id.container)
         slots.forEachIndexed { i, slot ->
             if (i > 0) root.addView(R.id.container, RemoteViews(ctx.packageName, R.layout.widget_gap))
             root.addView(R.id.container, block(ctx, slot, size, cfg, perW, hDp, widgetId * 10 + slot))
@@ -200,6 +202,7 @@ object Widgets {
         var avail = hDp - 82
         val bigFirst = hDp >= 150
         var count = 0
+        v.removeAllViews(R.id.rows)
         for ((i, it) in items.withIndex()) {
             if (count >= cfg.maxRows) break
             val big = i == 0 && bigFirst
